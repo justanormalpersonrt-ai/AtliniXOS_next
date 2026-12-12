@@ -1,0 +1,19 @@
+{
+  "packs": [
+    {
+      "id": "aurora",
+      "name": "Morph",
+      "colors": ["#08a9c8", "#286fe8", "#42b9e8", "#eff8ff", "#d9f1ff", "#bde9ff"]
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "colors": ["#22d3ee", "#3b82f6", "#14b8a6", "#082f49", "#164e63", "#111827"]
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "colors": ["#fbbf24", "#f97316", "#f43f5e", "#431407", "#7c2d12", "#1f1135"]
+    }
+  ]
+}

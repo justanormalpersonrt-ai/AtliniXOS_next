@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom ROM platform</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050505; }
+    #rom-frame { width: 100%; height: 100%; border: 0; display: block; }
+    #rom-error {
+      position: fixed; inset: 0; display: none; place-items: center;
+      padding: 32px; background: #050505; color: #f4f4f5;
+      font: 600 14px/1.5 Inter, sans-serif; text-align: center;
+    }
+    #rom-error.visible { display: grid; }
+  </style>
+</head>
+<body>
+  <iframe id="rom-frame" title="Flashed OriginOS web ROM"></iframe>
+  <div id="rom-error" role="alert">The flashed web ROM could not be loaded.</div>
+  <script>
+    (function loadFlashedRom() {
+      'use strict';
+
+      const databaseName = 'atlinix-web-data';
+      const databaseVersion = 2;
+      const frame = document.getElementById('rom-frame');
+      const errorScreen = document.getElementById('rom-error');
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(databaseName, databaseVersion);
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('Web data could not be opened.'));
+        });
+      }
+
+      function readFiles(database) {
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction('files', 'readonly');
+          const request = transaction.objectStore('files').getAll();
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('Web data could not be read.'));
+        });
+      }
+
+      function resolveLocalPath(path, basePath) {
+        if (!path || /^(?:[a-z]+:|\/\/|#)/i.test(path)) return path;
+        const cleanPath = path.split(/[?#]/)[0];
+        const baseSegments = basePath.split('/').slice(0, -1);
+        const parts = cleanPath.split('/');
+        for (const part of parts) {
+          if (!part || part === '.') continue;
+          if (part === '..') baseSegments.pop();
+          else baseSegments.push(part);
+        }
+        return baseSegments.join('/');
+      }
+
+      function escapeScriptJson(value) {
+        return JSON.stringify(value).replace(/</g, '\\u003c');
+      }
+
+      function createRuntimePreload(assetUrls) {
+        const mappedUrls = escapeScriptJson(assetUrls);
+        return `<script>
+          (() => {
+            const assetUrls = ${mappedUrls};
+            const resolveAsset = (value) => {
+              if (typeof value !== 'string') return value;
+              if (/^(?:[a-z]+:|\\/\\/|#)/i.test(value)) return value;
+              const clean = value.split(/[?#]/)[0];
+              const segments = [];
+              clean.split('/').forEach((part) => {
+                if (!part || part === '.') return;
+                if (part === '..') segments.pop();
+                else segments.push(part);
+              });
+              return assetUrls[segments.join('/')] || value;
+            };
+            const nativeFetch = window.fetch.bind(window);
+            window.fetch = (input, init) => {
+              const value = typeof input === 'string' ? input : input && input.url;
+              const resolved = resolveAsset(value);
+              return nativeFetch(resolved === value ? input : resolved, init);
+            };
+            const nativeOpen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function(method, url, ...args) {
+              return nativeOpen.call(this, method, resolveAsset(url), ...args);
+            };
+          })();
+        <\/script>`;
+      }
+
+      async function buildRom(records) {
+        const files = new Map(records.map((record) => [record.path, record.blob]));
+        const indexBlob = files.get('index.html');
+        if (!indexBlob) throw new Error('index.html is missing from the flashed web ROM.');
+
+        const assetUrls = {};
+        for (const [path, blob] of files) {
+          assetUrls[path] = URL.createObjectURL(blob);
+        }
+
+        const cssPaths = [...files.keys()].filter((path) => path.toLowerCase().endsWith('.css'));
+        for (const cssPath of cssPaths) {
+          const css = await files.get(cssPath).text();
+          const rewritten = css.replace(/url\((['"]?)([^)'"]+)\1\)/gi, (match, quote, url) => {
+            if (/^(?:data:|blob:|[a-z]+:|\/\/|#)/i.test(url)) return match;
+            const resolved = resolveLocalPath(url, cssPath);
+            return assetUrls[resolved] ? `url(${quote}${assetUrls[resolved]}${quote})` : match;
+          }).replace(/@import\s+(['"])([^'"]+)\1/gi, (match, quote, url) => {
+            if (/^(?:data:|blob:|[a-z]+:|\/\/|#)/i.test(url)) return match;
+            const resolved = resolveLocalPath(url, cssPath);
+            return assetUrls[resolved] ? `@import ${quote}${assetUrls[resolved]}${quote}` : match;
+          });
+          assetUrls[cssPath] = URL.createObjectURL(new Blob([rewritten], { type: 'text/css' }));
+        }
+
+        const documentText = await indexBlob.text();
+        const parsed = new DOMParser().parseFromString(documentText, 'text/html');
+        const urlAttributes = [
+          ['link[href]', 'href'],
+          ['script[src]', 'src'],
+          ['img[src]', 'src'],
+          ['source[src]', 'src'],
+          ['video[src]', 'src'],
+          ['audio[src]', 'src'],
+          ['iframe[src]', 'src'],
+          ['object[data]', 'data']
+        ];
+        for (const [selector, attribute] of urlAttributes) {
+          parsed.querySelectorAll(selector).forEach((element) => {
+            const value = element.getAttribute(attribute);
+            if (!value || /^(?:data:|blob:|[a-z]+:|\/\/|#)/i.test(value)) return;
+            const resolved = resolveLocalPath(value, 'index.html');
+            if (assetUrls[resolved]) element.setAttribute(attribute, assetUrls[resolved]);
+          });
+        }
+        parsed.querySelectorAll('[srcset]').forEach((element) => {
+          element.setAttribute('srcset', element.getAttribute('srcset').split(',').map((part) => {
+            const [url, descriptor] = part.trim().split(/\s+/, 2);
+            const resolved = resolveLocalPath(url, 'index.html');
+            return `${assetUrls[resolved] || url}${descriptor ? ` ${descriptor}` : ''}`;
+          }).join(', '));
+        });
+        parsed.querySelectorAll('[style]').forEach((element) => {
+          element.setAttribute('style', element.getAttribute('style').replace(/url\((['"]?)([^)'"]+)\1\)/gi,
+            (match, quote, url) => {
+              if (/^(?:data:|blob:|[a-z]+:|\/\/|#)/i.test(url)) return match;
+              const resolved = resolveLocalPath(url, 'index.html');
+              return assetUrls[resolved] ? `url(${quote}${assetUrls[resolved]}${quote})` : match;
+            }));
+        });
+
+        const recoveryCss = assetUrls['atlinix-recovery.css'];
+        const recoveryScript = assetUrls['atlinix-recovery.js'];
+        if (recoveryCss) {
+          const link = parsed.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = recoveryCss;
+          parsed.head.appendChild(link);
+        }
+        if (recoveryScript) {
+          const script = parsed.createElement('script');
+          script.src = recoveryScript;
+          parsed.body.appendChild(script);
+        }
+
+        const preload = parsed.createElement('script');
+        preload.textContent = createRuntimePreload(assetUrls)
+          .replace(/^<script>/, '')
+          .replace(/<\/script>$/, '');
+        parsed.head.insertBefore(preload, parsed.head.firstChild);
+        return '<!doctype html>' + parsed.documentElement.outerHTML;
+      }
+
+      async function start() {
+        try {
+          const database = await openDatabase();
+          const records = await readFiles(database);
+          database.close();
+          frame.srcdoc = await buildRom(records);
+        } catch (error) {
+          console.error('Flashed ROM load failed.', error);
+          errorScreen.classList.add('visible');
+        }
+      }
+
+      start();
+    })();
+  </script>
+</body>
+</html>

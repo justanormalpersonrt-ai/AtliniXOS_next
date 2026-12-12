@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtliniXOS Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="root.css">
+</head>
+<body>
+
+  <div class="device-wrapper">
+    <div class="volume-rocker" aria-label="Volume buttons">
+      <button id="volume-up" type="button" aria-label="Volume up" title="Volume up"></button>
+      <button id="volume-down" type="button" aria-label="Volume down" title="Volume down"></button>
+    </div>
+    <button class="power-button" id="power-btn" type="button" title="Hold for power menu" aria-label="Power button"></button>
+    <div class="power-hint"></div>
+
+    <div class="phone-frame is-booting" id="phone">
+      <div class="wallpaper" id="wallpaper">
+        <div class="morph-artwork" aria-hidden="true">
+          <div class="morph-shape morph-square"></div>
+          <div class="morph-shape morph-pill"></div>
+          <div class="morph-shape morph-triangle"></div>
+          <div class="morph-shape morph-ring"></div>
+          <div class="morph-shape morph-hexagon"></div>
+          <div class="morph-shape morph-circle"></div>
+          <div class="morph-shape morph-semicircle"></div>
+          <div class="morph-shape morph-parallelogram"></div>
+        </div>
+      </div>
+
+      <div class="magic-capsule" id="magic-capsule" aria-hidden="true"></div>
+
+      <div class="status-bar" id="status-bar">
+        <span id="status-clock">08:45</span>
+        <span class="battery-status-pill" id="battery-status" role="img" aria-label="Battery 100 percent"><span class="battery-percent">100</span></span>
+      </div>
+
+      <div class="control-shade" id="control-shade">
+        <div class="shade-topline">
+          <span class="shade-carrier">AtliniX Mobile</span>
+          <div class="shade-system-icons" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2  20h2.5v-3H2v3zm4.5 0H9v-6H6.5v6zm4.5 0h2.5V10h-2.5v10zm4.5 0H18V6h-2.5v14zm4.5 0H23V3h-3v17z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M1 8.5a16 16 0 0122 0L12 20 1 8.5zm3 0L12 17l8-8.5a13 13 0 00-16 0z"/></svg>
+            <span class="shade-mini-battery"><span></span></span>
+            <span class="shade-battery-percent">100%</span>
+          </div>
+        </div>
+        <div class="shade-date-row">
+          <span id="shade-date">Tue, Nov 18</span>
+          <span id="shade-clock">08:45</span>
+        </div>
+
+        <div class="shade-connectivity-grid">
+          <button class="shade-tile shade-connectivity-tile active" type="button" data-toggle="Wi-Fi" aria-pressed="true">
+            <svg class="shade-icon shade-connectivity-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0120 0M5.5 12a10 10 0 0113 0M9 15.5a5 5 0 016 0M12 19h.01"/></svg>
+            <span class="shade-connectivity-copy"><span>Wi-Fi</span><small class="tile-state">Connected</small></span>
+          </button>
+          <button class="shade-tile shade-connectivity-tile active" type="button" data-toggle="Mobile data" aria-pressed="true">
+            <svg class="shade-icon shade-connectivity-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 6l3-3 3 3M17 21V3m-3 15 3 3 3-3"/></svg>
+            <span class="shade-connectivity-copy"><span>Mobile data</span><small class="tile-state">On</small></span>
+          </button>
+        </div>
+
+        <div class="shade-main-grid">
+          <div class="shade-media-card" aria-label="Media controls">
+            <div class="shade-media-cast" aria-hidden="true"><svg class="shade-icon" viewBox="0 0 24 24"><path d="M4 18a2 2 0 012 2M4 14a6 6 0 016 6M4 10a10 10 0 0110 10M5 4h14a2 2 0 012 2v10M5 4a2 2 0 00-2 2v1"/></svg></div>
+            <div class="shade-media-title">Not playing</div>
+            <div class="shade-media-controls">
+              <button type="button" aria-label="Previous track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm13 1v12L9 12l10-6z"/></svg></button>
+              <button type="button" aria-label="Play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8L7 4z"/></svg></button>
+              <button type="button" aria-label="Next track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 6v12l10-6L5 6z"/></svg></button>
+            </div>
+          </div>
+          <label class="shade-vertical-card shade-fill-control">
+            <span class="sr-only">Brightness</span>
+            <input type="range" id="brightness-slider" min="25" max="100" value="85" aria-label="Brightness">
+            <svg class="shade-icon shade-vertical-icon shade-sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <output class="sr-only" id="brightness-val">85%</output>
+          </label>
+          <button class="shade-vertical-card shade-volume-toggle active" type="button" data-toggle="Mute" aria-pressed="true" aria-label="Mute audio">
+            <svg class="shade-icon shade-vertical-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+              <path class="shade-mute-slash" d="M16 9l5 6m0-6l-5 6"/>
+              <path class="shade-volume-waves" d="M16 8a6 6 0 010 8m2-11a10 10 0 010 14" hidden/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="shade-quick-grid">
+          <button class="shade-quick-tile active" type="button" data-toggle="Bluetooth" aria-pressed="true"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></span><span>Bluetooth</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Airplane mode" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M2 16l8-2 1-10a1 1 0 012 0l2 9 6 2v2l-7-1-2 5-2-1 1-5-7 2z"/></svg></span><span>Airplane<br>mode</span></button>
+          <button class="shade-quick-tile active" type="button" data-toggle="NFC" aria-pressed="true"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 4v10h2V7H7zm4 0v10h2V7h-2zm4 0v10h2V7h-2z"/></svg></span><span>NFC</span></button>
+          <button class="shade-quick-tile" type="button" data-action="settings" aria-label="Settings"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 5a8.9 8.9 0 000-2l2-1.55-2-3.46-2.4.97a8.2 8.2 0 00-1.73-1L16.5 3h-4l-.37 2.96a8.2 8.2 0 00-1.73 1L8 5.99 6 9.45 8 11a8.9 8.9 0 000 2l-2 1.55 2 3.46 2.4-.97a8.2 8.2 0 001.73 1L12.5 21h4l.37-2.96a8.2 8.2 0 001.73-1l2.4.97 2-3.46L21 13z" transform="translate(-1 -0.5) scale(0.95)"/></svg></span><span>Settings</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Location services" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-7.3 8-13a8 8 0 10-16 0c0 5.7 8 13 8 13zm0-10a3 3 0 110-6 3 3 0 010 6z"/></svg></span><span>Location<br>services</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Hotspot" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.07 0l3-3A5 5 0 0013 2.93l-1.72 1.72 1.42 1.42 1.71-1.72a3 3 0 014.24 4.24l-3 3a3 3 0 01-4.24 0l-.71-.71-1.41 1.42.71.7zM14 11a5 5 0 00-7.07 0l-3 3A5 5 0 0011 21.07l1.72-1.72-1.42-1.42-1.71 1.72a3 3 0 01-4.24-4.24l3-3a3 3 0 014.24 0l.71.71 1.41-1.42-.71-.7z"/></svg></span><span>Hotspot</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Torch" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v11a2 2 0 01-2 2h0a2 2 0 01-2-2V9L8 6V2zm2 2v1h4V4h-4zm1 8v7h2v-7h-2z"/></svg></span><span>Torch</span></button>
+          <button class="shade-quick-tile active" type="button" data-toggle="Lock orientation" aria-pressed="true"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 012 2v2h-2V5H7v14h10v-2h2v2a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm5 4a3 3 0 00-3 3v2h6v-2a3 3 0 00-3-3zm-4 7h8v4H8v-4z"/></svg></span><span>Lock<br>orientation</span></button>
+          <button class="shade-quick-tile" type="button" data-action="dark-mode" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20V2zm0 18a8 8 0 010-16v16z"/></svg></span><span>Dark mode</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Lock screen" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1zm2 0h6V7a3 3 0 00-6 0v3zm3 4a2 2 0 00-1 3.73V19h2v-1.27A2 2 0 0012 14z"/></svg></span><span>Lock screen</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Battery saver" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M16 4h2V2h-2v2zM4 6h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zm0 2v10h16V8H4zm7 1h2v2h2v2h-2v2h-2v-2H9v-2h2V9z"/></svg></span><span>Battery saver</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Screen recorder" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M4 6h11a2 2 0 012 2v2l4-3v12l-4-3v2a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zm0 2v10h11V8H4z"/></svg></span><span>Screen<br>Recorder</span></button>
+          <button class="shade-quick-tile active" type="button" data-toggle="Mute" aria-pressed="true"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="shade-mute-slash" d="M17 9l4 6m0-6l-4 6"/><path class="shade-volume-waves" d="M16 8a6 6 0 010 8m2-11a10 10 0 010 14" hidden/></svg></span><span>Mute</span></button>
+          <button class="shade-quick-tile" type="button" data-toggle="Cast" aria-pressed="false"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M3 5h18a2 2 0 012 2v10h-2V7H3v10H1V7a2 2 0 012-2zm0 9a7 7 0 017 7H8a5 5 0 00-5-5v-2zm0 4a3 3 0 013 3H3v-3zm0-8a11 11 0 0111 11h-2a9 9 0 00-9-9v-2z"/></svg></span><span>Cast</span></button>
+          <button class="shade-quick-tile active" type="button" data-toggle="Wallet" aria-pressed="true"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M3 5h18a2 2 0 012 2v12a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2zm0 4v10h18V9H3zm14 3h3v3h-3a1.5 1.5 0 010-3z"/></svg></span><span>Wallet</span></button>
+          <button class="shade-quick-tile active" type="button" data-toggle="Quick Share" aria-pressed="true"><span class="shade-quick-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 018.5 6H18a6.5 6.5 0 00-11.4-2L9 9H2V2l2.2 2.2A9 9 0 0112 3zm0 18a9 9 0 01-8.5-6H6a6.5 6.5 0 0011.4 2L15 15h7v7l-2.2-2.2A9 9 0 0112 21z"/></svg></span><span>Quick Share</span></button>
+        </div>
+        <div class="shade-grab-bar"></div>
+      </div>
+
+      <div class="volume-hud" id="volume-hud" aria-hidden="true">
+        <div class="volume-hud-level">
+          <span class="volume-hud-fill"></span>
+          <input class="volume-hud-range" id="volume-hud-range" type="range" min="0" max="100" value="65" aria-label="Volume level">
+          <button class="volume-hud-mute" id="volume-hud-mute" type="button" aria-label="Unmute audio" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+              <path class="volume-hud-slash" d="M16 9l5 6m0-6l-5 6"/>
+              <path class="volume-hud-waves" d="M16 8a6 6 0 010 8m2-11a10 10 0 010 14" hidden/>
+            </svg>
+          </button>
+        </div>
+        <div class="volume-hud-modes">
+          <button class="volume-hud-mode" id="volume-hud-ring" type="button" aria-label="Ring mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+          </button>
+          <button class="volume-hud-mode" id="volume-hud-night" type="button" aria-label="Do not disturb" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 018.5 3.5 8.5 8.5 0 1020.5 15.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="aod-indicator">👆</div>
+
+      <div class="lock-screen" id="lock-screen">
+        <div class="lock-icon">🔒</div>
+        <div class="date-box">
+          <div id="date-display">Wed, Dec 9</div>
+          <div class="os-badge" id="ampm-badge">AM</div>
+        </div>
+        
+        <div class="clock-container" id="clock-container">
+          <div class="clock-digit" id="hours">08</div>
+          <div class="clock-digit minutes" id="minutes">45</div>
+        </div>
+        
+        <div class="bottom-controls">
+          <div class="shortcut-btn">🔦</div>
+          <button class="fingerprint-button" id="fingerprint-unlock" type="button" aria-label="Unlock with fingerprint">
+            <svg class="fingerprint-resting-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2.5" />
+            </svg>
+            <div class="fingerprint-scan-ring" aria-hidden="true"></div>
+            <span id="fingerprint-label">Tap fingerprint or swipe up</span>
+          </button>
+          <div class="shortcut-btn">📷</div>
+        </div>
+      </div>
+
+      <div class="home-screen" id="home-screen">
+        <div class="os-welcome-widget">
+          <div style="font-size: 12px; opacity: 0.8; font-weight: 600;">SYSTEM READY</div>
+          <div style="font-size: 18px; font-weight: 700; margin-top: 2px;">AtliniXOS</div>
+        </div>
+
+        <div class="app-row" style="--startY: 270px; --startScale: 0.82; --rowDelay: 0.06s;">
+          <div class="app-item" data-app="Browser"><div class="app-box"><img src="icons/system_browser.png" alt="" draggable="false"></div><span class="app-label">Browser</span></div>
+          <div class="app-item" data-app="Music"><div class="app-box"><img src="icons/system_music.png" alt="" draggable="false"></div><span class="app-label">Music</span></div>
+          <div class="app-item" data-app="Youtube Studio"><div class="app-box"><img src="icons/yt_studio.png" alt="" draggable="false"></div><span class="app-label">Studio</span></div>
+          <div class="app-item" data-app="Themes"><div class="app-box"><img src="icons/system_theme.png" alt="" draggable="false"></div><span class="app-label">Themes</span></div>
+        </div>
+
+        <div class="app-row" style="--startY: 200px; --startScale: 0.92; --rowDelay: 0.12s;">
+          <div class="app-item" data-app="Files"><div class="app-box"><img src="icons/system_filemanager.png" alt="" draggable="false"></div><span class="app-label">Files</span></div>
+          <div class="app-item" data-app="Weather"><div class="app-box"><img src="icons/system_weather.png" alt="" draggable="false"></div><span class="app-label">Weather</span></div>
+          <div class="app-item" data-app="Games"><div class="app-box"><img src="icons/system_game.png" alt="" draggable="false"></div><span class="app-label">Games</span></div>
+          <div class="app-item" data-app="Settings"><div class="app-box"><img src="icons/system_settings.png" alt="" draggable="false"></div><span class="app-label">Settings</span></div>
+        </div>
+
+        <div class="dock">
+          <div class="app-item" data-app="Phone"><div class="app-box"><img src="icons/system_dialer.png" alt="" draggable="false"></div></div>
+          <div class="app-item" data-app="Messages"><div class="app-box"><img src="icons/system_messages.png" alt="" draggable="false"></div></div>
+          <div class="app-item" data-app="Camera"><div class="app-box"><img src="icons/system_photos.png" alt="" draggable="false"></div></div>
+          <div class="app-item" data-app="Compass"><div class="app-box"><img src="icons/system_compass.png" alt="" draggable="false"></div></div>
+        </div>
+      </div>
+
+      <div class="app-window" id="app-window">
+        <div class="app-header">
+          <button class="back-btn" id="app-back-btn" aria-label="Back">←</button>
+          <span id="app-window-title">Settings</span>
+        </div>
+        <div id="app-window-content" style="flex:1; display:flex; flex-direction:column; overflow:hidden;"></div>
+        
+        <div class="settings-sub-page" id="settings-sub-page">
+          <div class="app-header">
+            <button class="back-btn visible" id="sub-page-back-btn" aria-label="Back">←</button>
+            <span id="sub-page-title">About Phone</span>
+          </div>
+          <div id="sub-page-content" style="flex:1; display:flex; flex-direction:column; overflow:hidden;"></div>
+        </div>
+      </div>
+
+      <div class="home-indicator" id="home-indicator"></div>
+      <div class="power-menu-overlay" id="power-menu" hidden>
+        <div class="power-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="power-menu-title">
+          <div class="power-menu-heading">
+            <div>
+              <span class="power-menu-eyebrow">AtliniXOS</span>
+              <h2 id="power-menu-title">Power menu</h2>
+            </div>
+            <button class="power-menu-close" id="power-menu-close" type="button" aria-label="Close power menu">×</button>
+          </div>
+          <div class="power-menu-grid">
+            <button class="power-menu-action emergency" id="power-emergency" type="button">
+              <span class="power-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2 3 20h18L12 2zm0 6v5m0 3h.01"/></svg>
+              </span>
+              <span>Emergency</span>
+            </button>
+            <button class="power-menu-action" id="power-lockdown" type="button">
+              <span class="power-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-11 0h12v10H6V10zm6 3v4"/></svg>
+              </span>
+              <span>Lockdown</span>
+            </button>
+            <button class="power-menu-action" id="power-off" type="button">
+              <span class="power-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2v10m6.36-6.36a9 9 0 1 1-12.72 0"/></svg>
+              </span>
+              <span>Power off</span>
+            </button>
+            <button class="power-menu-action" id="power-restart" type="button">
+              <span class="power-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5m9.2-3A7 7 0 0 0 6.3 6M5.8 16A7 7 0 0 0 18 18"/></svg>
+              </span>
+              <span>Restart</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="recovery-screen" id="recovery-screen" hidden>
+        <div class="recovery-header">
+          <div class="recovery-logo" aria-hidden="true">▲</div>
+          <div>
+            <h2>Android Recovery</h2>
+            <p>AtliniXOS recovery menu</p>
+          </div>
+        </div>
+        <div class="recovery-help">Use volume up/down and power to navigate.</div>
+        <div class="recovery-menu" role="menu" aria-label="Recovery options">
+          <button class="recovery-option active" type="button" data-recovery-action="reboot" role="menuitem">Reboot system now</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">Reboot to bootloader</button>
+          <button class="recovery-option" id="adb-sideload-option" type="button" data-recovery-action="adb-sideload" role="menuitem" hidden>Apply update from ADB</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">Apply update from SD card</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">Wipe data/factory reset</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">Mount /system</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">View recovery logs</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">Run graphics test</button>
+          <button class="recovery-option" type="button" data-recovery-action="coming-soon" role="menuitem">Run locale test</button>
+          <button class="recovery-option" id="unlock-vbmeta-option" type="button" data-recovery-action="unlock-vbmeta" role="menuitem">Disable VBMeta check / unlock bootloader</button>
+          <button class="recovery-option" type="button" data-recovery-action="poweroff" role="menuitem">Power off</button>
+          <button class="recovery-option" id="lock-vbmeta-option" type="button" data-recovery-action="lock-vbmeta" role="menuitem" hidden>Lock bootloader (STOCK FIRMWARE ONLY)</button>
+        </div>
+        <div class="recovery-status" id="recovery-status" aria-live="polite">Recovery mode ready</div>
+        <input id="recovery-update-picker" type="file" accept=".zip,application/zip" hidden>
+        <div class="recovery-update-panel" id="recovery-update-panel" hidden>
+          <div class="recovery-update-title">ADB sideload</div>
+          <div class="recovery-update-file" id="recovery-update-file">No package selected</div>
+          <div class="recovery-update-message" id="recovery-update-message">Select a compatible OriginOS web package.</div>
+          <div class="recovery-update-progress" aria-hidden="true"><span id="recovery-update-progress-fill"></span></div>
+          <div class="recovery-update-actions">
+            <button id="recovery-update-cancel" type="button">Cancel</button>
+            <button id="recovery-update-select" type="button">Choose ZIP</button>
+          </div>
+        </div>
+        <div class="vbmeta-confirm" id="vbmeta-confirm" role="alertdialog" aria-modal="true" aria-labelledby="vbmeta-confirm-title" hidden>
+          <div class="vbmeta-confirm-step" id="vbmeta-confirm-step">Warning 1 of 5</div>
+          <h3 id="vbmeta-confirm-title">Unlocking disables integrity protection</h3>
+          <p id="vbmeta-confirm-message">Modified system files may run without verification.</p>
+          <div class="vbmeta-confirm-help">Press power to continue. Volume buttons cannot navigate during confirmation.</div>
+        </div>
+      </div>
+      <div class="shutdown-screen" id="shutdown-screen" hidden>
+        <div class="shutdown-screen-copy">Device is off</div>
+        <button class="shutdown-wake-button" id="shutdown-wake-button" type="button">Tap to power on</button>
+      </div>
+      <div class="web-confirm-toast" id="web-confirm-toast" role="alertdialog" aria-modal="true" aria-labelledby="web-confirm-title" aria-describedby="web-confirm-message" hidden>
+        <div class="web-confirm-title" id="web-confirm-title">DESTROY WEB?</div>
+        <div class="web-confirm-message" id="web-confirm-message">This permanently deletes all saved data for this page and cannot be undone.</div>
+        <div class="web-confirm-actions">
+          <button class="web-confirm-cancel" id="web-confirm-cancel" type="button">Cancel</button>
+          <button class="web-confirm-destroy" id="web-confirm-destroy" type="button">Destroy</button>
+        </div>
+      </div>
+      <div class="boot-screen" id="boot-screen" role="status" aria-live="polite">
+        <div class="boot-message">Starting your experience</div>
+        <div class="boot-progress" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="no-os-screen" id="no-os-screen" role="alert" aria-live="assertive" hidden>
+        <div class="no-os-icon" aria-hidden="true">!</div>
+        <h1>No operating system was found.</h1>
+        <p>Please check boot media and try again.</p>
+      </div>
+      <div class="vbmeta-lock-screen" id="vbmeta-lock-screen" role="alert" aria-live="assertive" hidden>
+        <div class="vbmeta-lock-icon" aria-hidden="true">×</div>
+        <h1>Device locked</h1>
+        <p class="vbmeta-lock-detail">Bootloader integrity verification failed.</p>
+        <p>The web interface has been disabled to protect the device.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function restoreMissingVbmeta() {
+      try {
+        const response = await fetch('stock.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('stock bundle is unavailable');
+        const bundle = await response.json();
+        const decode = (encoded) => {
+          const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
+          return new TextDecoder().decode(bytes);
+        };
+        const stockStyle = document.createElement('style');
+        stockStyle.textContent = decode(bundle['root.css']);
+        document.head.appendChild(stockStyle);
+        const stockVbmeta = document.createElement('script');
+        stockVbmeta.textContent = decode(bundle['vbmeta.js']);
+        document.body.appendChild(stockVbmeta);
+      } catch (error) {
+        document.getElementById('vbmeta-lock-screen').hidden = false;
+        document.getElementById('vbmeta-lock-screen').querySelector('.vbmeta-lock-detail').textContent =
+          `Stock restore failed: ${error.message || 'stock media is unavailable.'}`;
+      }
+    }
+  </script>
+  <script src="web-data/zip-reader.js"></script>
+  <script src="web-data/flasher.js"></script>
+  <script src="vbmeta.js" onerror="restoreMissingVbmeta()"></script>
+</body>
+</html>
